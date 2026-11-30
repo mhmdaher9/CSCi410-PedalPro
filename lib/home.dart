@@ -48,7 +48,8 @@ class _HomeState extends State<Home> {
             title: Center(child: Text('Climb Calculator', style: titleText)),
             maintainState: true,
             children: [
-              SizedBox(width: double.infinity, child: ClimbCalculator(elevation, time,
+              SizedBox(width: double.infinity /* double.infinity  tells a widget to expand horizontally as wide as its parent widget allows.*/
+                  , child: ClimbCalculator(elevation, time,
                       (value) { setState(() { elevation = value; }); },
                       (value) { setState(() { time = value; }); })),
               const SizedBox(height: 20.0)
