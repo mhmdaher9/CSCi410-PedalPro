@@ -8,19 +8,16 @@ cyclist is in, based on his watts per kg.
 import 'package:flutter/material.dart';
 
 List<int> wattsValues = [150, 160, 170, 180, 190, 200, 210, 220, 230, 240, 250,
-  260, 270, 280, 290, 300, 310, 320, 330, 340, 350, 360, 370, 380, 390, 400];
+  260, 270, 280, 290, 300, 310, 320, 330, 340, 350, 360, 370, 380, 390, 400, 500, 600];
 List<int> weightValues = [50, 55, 60, 65, 70, 75, 80, 85, 90, 95, 100];
 
-class FtpCalculator extends StatefulWidget {
-  const FtpCalculator({super.key});
+class FtpCalculator extends StatelessWidget {
+  final int watts;
+  final int weight;
+  final Function onWattsChanged;
+  final Function onWeightChanged;
 
-  @override
-  State<FtpCalculator> createState() => _FtpCalculatorState();
-}
-
-class _FtpCalculatorState extends State<FtpCalculator> {
-  int watts = 260;
-  int weight = 70;
+  const FtpCalculator(this.watts, this.weight, this.onWattsChanged, this.onWeightChanged, {super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -53,9 +50,7 @@ class _FtpCalculatorState extends State<FtpCalculator> {
           width: 210.0,
           initialSelection: watts,
           onSelected: (value) {
-            setState(() {
-              watts = value as int;
-            });
+            onWattsChanged(value as int);
           },
           dropdownMenuEntries: wattsValues.map<DropdownMenuEntry<int>>((int value) {
             return DropdownMenuEntry(value: value, label: '$value');
@@ -67,9 +62,7 @@ class _FtpCalculatorState extends State<FtpCalculator> {
           width: 210.0,
           initialSelection: weight,
           onSelected: (value) {
-            setState(() {
-              weight = value as int;
-            });
+            onWeightChanged(value as int);
           },
           dropdownMenuEntries: weightValues.map<DropdownMenuEntry<int>>((int value) {
             return DropdownMenuEntry(value: value, label: '$value');

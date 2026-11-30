@@ -8,16 +8,13 @@ import 'package:flutter/material.dart';
 List<int> rideDistances = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 120, 150, 200];
 List<int> rideDurations = [30, 45, 60, 75, 90, 105, 120, 150, 180, 240, 300, 360];
 
-class RideCalculator extends StatefulWidget {
-  const RideCalculator({super.key});
+class RideCalculator extends StatelessWidget {
+  final int distance;
+  final int duration;
+  final Function onDistanceChanged;
+  final Function onDurationChanged;
 
-  @override
-  State<RideCalculator> createState() => _RideCalculatorState();
-}
-
-class _RideCalculatorState extends State<RideCalculator> {
-  int distance = 40;
-  int duration = 90;
+  const RideCalculator(this.distance, this.duration, this.onDistanceChanged, this.onDurationChanged, {super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -30,9 +27,7 @@ class _RideCalculatorState extends State<RideCalculator> {
           width: 210.0,
           initialSelection: distance,
           onSelected: (value) {
-            setState(() {
-              distance = value as int;
-            });
+            onDistanceChanged(value as int);
           },
           dropdownMenuEntries: rideDistances.map<DropdownMenuEntry<int>>((int value) {
             return DropdownMenuEntry(value: value, label: '$value');
@@ -44,9 +39,7 @@ class _RideCalculatorState extends State<RideCalculator> {
           width: 210.0,
           initialSelection: duration,
           onSelected: (value) {
-            setState(() {
-              duration = value as int;
-            });
+            onDurationChanged(value as int);
           },
           dropdownMenuEntries: rideDurations.map<DropdownMenuEntry<int>>((int value) {
             return DropdownMenuEntry(value: value, label: '$value');
