@@ -10,13 +10,16 @@ List<int> elevationValues = [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000,
   1100, 1200, 1300, 1400, 1500, 1600, 1700, 1800, 1900, 2000];
 List<int> timeValues = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120];
 
-class ClimbCalculator extends StatelessWidget {
-  final int elevation;
-  final int time;
-  final Function onElevationChanged;
-  final Function onTimeChanged;
+class ClimbCalculator extends StatefulWidget {
+  const ClimbCalculator({super.key});
 
-  const ClimbCalculator(this.elevation, this.time, this.onElevationChanged, this.onTimeChanged, {super.key});
+  @override
+  State<ClimbCalculator> createState() => _ClimbCalculatorState();
+}
+
+class _ClimbCalculatorState extends State<ClimbCalculator> {
+  int elevation = 600;
+  int time = 40;
 
   @override
   Widget build(BuildContext context) {
@@ -34,7 +37,9 @@ class ClimbCalculator extends StatelessWidget {
           width: 210.0,
           initialSelection: elevation,
           onSelected: (value) {
-            onElevationChanged(value as int);
+            setState(() {
+              elevation = value as int;
+            });
           },
           dropdownMenuEntries: elevationValues.map<DropdownMenuEntry<int>>((int value) {
             return DropdownMenuEntry(value: value, label: '$value');
@@ -46,7 +51,9 @@ class ClimbCalculator extends StatelessWidget {
           width: 210.0,
           initialSelection: time,
           onSelected: (value) {
-            onTimeChanged(value as int);
+            setState(() {
+              time = value as int;
+            });
           },
           dropdownMenuEntries: timeValues.map<DropdownMenuEntry<int>>((int value) {
             return DropdownMenuEntry(value: value, label: '$value');

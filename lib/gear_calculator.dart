@@ -9,13 +9,16 @@ import 'package:flutter/material.dart';
 List<int> chainringValues = [34, 36, 38, 39, 40, 42, 44, 46, 48, 50, 52, 53, 54, 56];
 List<int> cassetteValues = [11, 12, 13, 14, 15, 17, 19, 21, 23, 25, 28, 32, 34];
 
-class GearCalculator extends StatelessWidget {
-  final int chainring;
-  final int cassette;
-  final Function onChainringChanged;
-  final Function onCassetteChanged;
+class GearCalculator extends StatefulWidget {
+  const GearCalculator({super.key});
 
-  const GearCalculator(this.chainring, this.cassette, this.onChainringChanged, this.onCassetteChanged, {super.key});
+  @override
+  State<GearCalculator> createState() => _GearCalculatorState();
+}
+
+class _GearCalculatorState extends State<GearCalculator> {
+  int chainring = 50;
+  int cassette = 17;
 
   @override
   Widget build(BuildContext context) {
@@ -28,7 +31,9 @@ class GearCalculator extends StatelessWidget {
           width: 210.0,
           initialSelection: chainring,
           onSelected: (value) {
-            onChainringChanged(value as int);
+            setState(() {
+              chainring = value as int;
+            });
           },
           dropdownMenuEntries: chainringValues.map<DropdownMenuEntry<int>>((int value) {
             return DropdownMenuEntry(value: value, label: '$value');
@@ -40,7 +45,9 @@ class GearCalculator extends StatelessWidget {
           width: 210.0,
           initialSelection: cassette,
           onSelected: (value) {
-            onCassetteChanged(value as int);
+            setState(() {
+              cassette = value as int;
+            });
           },
           dropdownMenuEntries: cassetteValues.map<DropdownMenuEntry<int>>((int value) {
             return DropdownMenuEntry(value: value, label: '$value');
